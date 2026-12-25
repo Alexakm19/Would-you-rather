@@ -1,11 +1,15 @@
+import os
+import certifi
+from dotenv import load_dotenv
 from flask import Flask, request, redirect, render_template_string
 from pymongo import MongoClient
 from bson.objectid import ObjectId
 
+load_dotenv()
+
 app = Flask(__name__)
 
-# PASTE YOUR ATLAS STRING HERE
-client = MongoClient("mongodb+srv://alexmugaviri72_db_user:qjGd8MvPFT6BwnWV@cluster1.gy61qed.mongodb.net/?retryWrites=true&w=majority")
+client = MongoClient(os.getenv("MONGO_URI"), tlsCAFile=certifi.where())
 db = client["would_you_rather"]
 questions = db["questions"]
 
