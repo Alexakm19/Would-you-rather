@@ -5,7 +5,7 @@ from bson.objectid import ObjectId
 app = Flask(__name__)
 
 # PASTE YOUR ATLAS STRING HERE
-client = MongoClient("mongodb+srv://<username>:<password>@<cluster-url>/test?retryWrites=true&w=majority")
+client = MongoClient("mongodb+srv://alexmugaviri72_db_user:qjGd8MvPFT6BwnWV@cluster1.gy61qed.mongodb.net/?retryWrites=true&w=majority")
 db = client["would_you_rather"]
 questions = db["questions"]
 
